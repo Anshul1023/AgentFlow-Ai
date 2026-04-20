@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentFlow AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+
+      <main class="layout">
+        <section class="hero card">
+          <p class="eyebrow">Simple Planning For Anything</p>
+          <h1>Tell the goal. Get the plan.</h1>
+          <p class="lede">
+            Write what you want help with, and AgentFlow will turn it into a simple,
+            step-by-step plan that feels easy to follow.
+          </p>
+
+          <div class="capability-grid">
+            <div>
+              <span>1</span>
+              <p><strong>You explain the goal</strong><br />Just say what you want to finish, improve, build, or learn.</p>
+            </div>
+            <div>
+              <span>2</span>
+              <p><strong>AgentFlow finds the plan</strong><br />It adapts the steps to the kind of goal you gave.</p>
+            </div>
+            <div>
+              <span>3</span>
+              <p><strong>You get simple steps</strong><br />The answer comes back in normal language, not jargon.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card form-card">
+          <div class="section-header">
+            <h2>Step 1: What do you need a plan for?</h2>
+            <p>Keep it simple. One clear sentence is enough to start.</p>
+          </div>
+
+          <form id="solver-form">
+            <label>
+              Problem or Goal
+              <span class="field-help">Example: I want to complete biology in 30 days. Or: Help me make a study plan.</span>
+              <textarea
+                id="goal"
+                name="goal"
+                rows="4"
+                placeholder="Write what you want a plan for..."
+                required
+              ></textarea>
+            </label>
+
+            <details class="advanced-fields">
+              <summary>Add more details (optional)</summary>
+
+              <div class="advanced-grid">
+                <label>
+                  Field or Area
+                  <span class="field-help">Example: school, fitness, coding, job prep, business, personal growth</span>
+                  <input id="industry" name="industry" type="text" placeholder="school" />
+                </label>
+                <label>
+                  Time Period
+                  <span class="field-help">How long should the plan cover?</span>
+                  <div class="time-grid">
+                    <input id="duration_value" name="duration_value" type="number" min="1" max="365" placeholder="30" />
+                    <select id="duration_unit" name="duration_unit">
+                      <option value="days">days</option>
+                      <option value="weeks">weeks</option>
+                      <option value="months">months</option>
+                    </select>
+                  </div>
+                </label>
+              </div>
+
+              <div class="advanced-grid">
+                <label>
+                  Desired Outcome
+                  <span class="field-help">What kind of answer do you want?</span>
+                  <input
+                    id="desired_outcome"
+                    name="desired_outcome"
+                    type="text"
+                    placeholder="A simple step-by-step plan"
+                  />
+                </label>
+              </div>
+              <label>
+                Constraints
+                <span class="field-help">Time, deadline, energy, budget, or anything else. One per line.</span>
+                <textarea
+                  id="constraints"
+                  name="constraints"
+                  rows="3"
+                  placeholder="2 hours per day&#10;Need to finish in 30 days"
+                ></textarea>
+              </label>
+
+              <label>
+                Extra Context
+                <span class="field-help">Anything else that helps explain your situation.</span>
+                <textarea
+                  id="context"
+                  name="context"
+                  rows="3"
+                  placeholder="What you already know, where you are stuck, or what you have tried..."
+                ></textarea>
+              </label>
+            </details>
+
+            <div class="action-panel">
+              <div>
+                <h3>Step 2: Run AgentFlow</h3>
+                <p>We'll turn your goal into a simple plan you can actually follow.</p>
+              </div>
+              <button type="submit" id="submit-button">Give Me the Plan</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card results-card">
+          <div class="section-header">
+            <h2>Step 3: Read the Plan</h2>
+            <p id="status-label">Waiting for your goal.</p>
+          </div>
+          <div id="results" class="results empty">
+            <p>
+              You will get:
+              the main idea, a timed plan, deeper technical suggestions, and a few things to keep in mind.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+  </html>
